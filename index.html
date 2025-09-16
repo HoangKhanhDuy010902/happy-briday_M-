@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Birthday Letter</title>
+    <style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #fbd1b7;
+        font-family: Arial, sans-serif;
+    }
+
+    /* Form nhập pass */
+    .card {
+        background: #fff;
+        border: 2px solid #f38181;
+        border-radius: 10px;
+        padding: 20px;
+        text-align: center;
+        width: 260px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .card img {
+        width: 120px;
+        margin-bottom: 15px;
+    }
+    input[type=password] {
+        width: 90%;
+        padding: 8px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        outline: none;
+    }
+    button {
+        background: #f38181;
+        color: #fff;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 14px;
+    }
+    button:hover {
+        background: #e26a6a;
+    }
+
+    /* Phong bì */
+    .envelope {
+        position: relative;
+        width: 320px;
+        height: 200px;
+        background: #f38181;
+        overflow: hidden;
+        perspective: 1000px;
+        border-radius: 6px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        display: none; /* ẩn trước */
+    }
+    .flap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 0;
+        height: 0;
+        border-left: 160px solid transparent;
+        border-right: 160px solid transparent;
+        border-top: 100px solid #e26a6a;
+        transform-origin: top;
+        transition: transform 0.6s ease;
+        z-index: 3;
+    }
+    .open .flap {
+        transform: rotateX(180deg);
+    }
+    .letter {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #fff;
+        padding: 20px;
+        text-align: left;
+        transition: top 0.6s ease;
+        z-index: 2;
+
+        /* Cho phép cuộn */
+        max-height: 100%;
+        overflow-y: auto;
+        box-sizing: border-box;
+    }
+    .open .letter {
+        top: 0;
+    }
+    .letter h2 {
+        color: #f38181;
+        margin-top: 0;
+        text-align: center;
+    }
+    .letter p {
+        line-height: 1.6;
+        font-size: 14px;
+        color: #333;
+    }
+
+    .controls {
+        margin-top: 20px;
+        text-align: center;
+        display: none; /* ẩn trước */
+    }
+    .controls button {
+        margin: 0 8px;
+    }
+    </style>
+</head>
+<body>
+
+    <!-- Nhập mật khẩu -->
+    <div class="card" id="loginCard">
+        <img src="https://scontent.fsgn20-1.fna.fbcdn.net/v/t1.6435-1/90150156_541441970119905_1773547285355954176_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=111&ccb=1-7&_nc_sid=1d2534&_nc_ohc=NPMQKf9D5KUQ7kNvwFom2rr&_nc_oc=AdlajPfuTWlwvHRHcgWGL1y7PWeniE2FqmYN7ent2NqlHQq-1lC13R7XdHOjWUYFfkQ&_nc_zt=24&_nc_ht=scontent.fsgn20-1.fna&_nc_gid=BWnSlBcweBA91UgLNO-r4A&oh=00_Afau_VrMK0-RVQx6_f13yGto--6Nijxyg8uLPltFe_im0A&oe=68E4BA28" alt="Mẹ" />
+        <input type="password" id="password" placeholder="Password">
+        <br>
+        <button onclick="checkPassword()">ENTER</button>
+    </div>
+
+    <!-- Lá thư -->
+    <div>
+        <div class="envelope" id="envelope">
+            <div class="flap"></div>
+            <div class="letter">
+                <h2>🎉 Chúc mừng sinh nhật Mẹ 🎂</h2>
+                <p>
+                    Mẹ là món quà quý giá nhất trong cuộc đời con.  
+                    Chúc mẹ có một sinh nhật thật hạnh phúc, tràn đầy yêu thương. <br><br>
+
+                    Con luôn biết ơn vì những gì mẹ đã hy sinh,  
+                    và mong rằng mỗi ngày trôi qua mẹ đều được sống trong bình an,  
+                    vui vẻ và nhiều sức khỏe. <br><br>
+
+                    Sinh nhật này, con chúc mẹ thêm tuổi mới với nhiều niềm vui mới.  
+                    Mẹ hãy luôn giữ nụ cười trên môi và hạnh phúc trong tim nhé 💖
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="controls" id="controls">
+        <button onclick="openLetter()">OPEN</button>
+        <button onclick="closeLetter()">CLOSE</button>
+        <button onclick="goToCake()">🎁 Nhận quà</button>
+    </div>
+
+    <!-- Thêm nhạc nền khi nhận quà -->
+    <audio id="birthdaySong" src="ChucMungSinhNhat-PhanDinhTung-2804028.mp3" preload="auto"></audio>
+
+<script>
+const PASSWORD = "20-9"; // 👉 đổi mật khẩu ở đây
+const loginCard = document.getElementById("loginCard");
+const envelope = document.getElementById("envelope");
+const controls = document.getElementById("controls");
+
+function checkPassword() {
+    const input = document.getElementById("password").value;
+    if (input === PASSWORD) {
+        loginCard.style.display = "none";    // ẩn form pass
+        envelope.style.display = "block";    // hiện phong bì
+        controls.style.display = "block";    // hiện nút OPEN/CLOSE
+    } else {
+        alert("Sai mật khẩu rồi 😅");
+    }
+}
+
+function openLetter() {
+    envelope.classList.add("open");
+}
+
+function closeLetter() {
+    envelope.classList.remove("open");
+}
+
+// Hàm mở nhạc khi nhận quà
+function goToCake() {
+    const audio = document.getElementById("birthdaySong");
+    audio.play();  // Phát nhạc
+    window.location.href = "./cake.html"; // đổi đường dẫn nếu file nằm khác thư mục
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Birthday Letter</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffd6b0;
+      font-family: Arial, sans-serif;
+    }
+
+    /* ========== Phong bì ========== */
+    .envelope {
+      position: relative;
+      width: 340px;
+      height: 220px;
+      background: #f25c54;
+      overflow: hidden;
+      border-radius: 6px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+      perspective: 1000px;
+    }
+
+    /* Nắp thư */
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 170px solid transparent;
+      border-right: 170px solid transparent;
+      border-top: 110px solid #ef233c;
+      transform-origin: top;
+      transition: transform 0.6s ease;
+      z-index: 3;
+    }
+    .open .flap {
+      transform: rotateX(180deg);
+    }
+
+    /* Lá thư bên trong */
+    .letter {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #fff;
+      padding: 20px;
+      box-sizing: border-box;
+      overflow-y: auto;
+      transition: top 0.6s ease;
+      z-index: 2;
+    }
+    .open .letter {
+      top: 0;
+    }
+
+    .letter h2 {
+      color: #f25c54;
+      margin-top: 0;
+      font-size: 20px;
+    }
+
+    .letter p {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #333;
+      text-align: left;
+    }
+
+    /* Nút điều khiển */
+    .controls {
+      margin-top: 20px;
+      text-align: center;
+    }
+    .controls button {
+      margin: 0 8px;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+      background: #ef233c;
+      color: #fff;
+      transition: 0.3s;
+    }
+    .controls button:hover {
+      background: #d90429;
+    }
+  </style>
+</head>
+<body>
+
+  <div>
+    <!-- Phong bì -->
+    <div class="envelope" id="envelope">
+      <div class="flap"></div>
+      <div class="letter">
+        <h2>🎉 Chúc mừng sinh nhật 🎂</h2>
+        <p>
+          Gửi đến bạn lời chúc sinh nhật thật đặc biệt! <br><br>
+          Chúc bạn một ngày sinh nhật tràn ngập niềm vui, hạnh phúc, sức khỏe và nhiều điều may mắn.  
+          Mong rằng tuổi mới sẽ mang lại cho bạn thật nhiều trải nghiệm tuyệt vời,  
+          và mọi ước mơ của bạn sẽ sớm trở thành hiện thực. <br><br>
+          Hãy luôn mỉm cười và tận hưởng từng khoảnh khắc đáng nhớ trong cuộc sống.  
+          Bạn xứng đáng với tất cả những điều tốt đẹp nhất. 💖 <br><br>
+          --- From your friend ---
+        </p>
+      </div>
+    </div>
+
+    <!-- Nút Open/Close -->
+    <div class="controls">
+      <button onclick="openLetter()">OPEN</button>
+      <button onclick="closeLetter()">CLOSE</button>
+    </div>
+  </div>
+
+  <script>
+    const envelope = document.getElementById("envelope");
+
+    function openLetter() {
+      envelope.classList.add("open");
+    }
+    function closeLetter() {
+      envelope.classList.remove("open");
+    }
+  </script>
+
+</body>
+</html>
